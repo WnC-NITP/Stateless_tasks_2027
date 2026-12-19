@@ -1,0 +1,327 @@
+
+/* Basic settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: skyblue;
+    color: #222;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Heading */
+
+header {
+    text-align: center;
+    margin: 20px 0 30px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* Clouds */
+
+.clouds {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.cloud {
+    position: absolute;
+    font-size: 55px;
+    color: white;
+    animation: moveCloud 25s linear infinite;
+}
+
+.cloud1 {
+    top: 50px;
+    left: -100px;
+}
+
+.cloud2 {
+    top: 180px;
+    left: -100px;
+    animation-delay: 8s;
+}
+
+.cloud3 {
+    top: 350px;
+    left: -100px;
+    animation-delay: 15s;
+}
+
+@keyframes moveCloud {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(120vw);
+    }
+
+}
+
+/* Search section */
+
+.search-section {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+
+#search-form {
+    display: flex;
+    background-color: white;
+    padding: 6px;
+    border-radius: 30px;
+}
+
+#city-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 30px;
+}
+
+button {
+    background-color: #1676c5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #064b83;
+}
+
+#location-btn {
+    margin-top: 15px;
+}
+
+#error-message {
+    color: darkred;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+#loading-message {
+    margin-top: 12px;
+}
+
+/* Welcome section */
+
+#welcome-section {
+    max-width: 600px;
+    background-color: white;
+    padding: 25px;
+    margin: 40px auto;
+    border-radius: 15px;
+    line-height: 1.8;
+}
+
+#welcome-section h2,
+#welcome-section h3 {
+    margin-bottom: 10px;
+}
+
+#welcome-section ul {
+    padding-left: 25px;
+}
+
+/* Hide section */
+
+.hidden {
+    display: none;
+}
+
+/* Weather card */
+
+.weather-card {
+    background-color: white;
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+#weather-icon {
+    font-size: 65px;
+    margin: 15px;
+    animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-10px);
+    }
+
+}
+
+#temperature {
+    font-size: 45px;
+    margin: 10px;
+}
+
+#weather-time {
+    margin-top: 10px;
+    color: #555;
+}
+
+/* Weather details */
+
+.weather-list {
+    text-align: left;
+    padding-left: 25px;
+    margin: 20px auto;
+    max-width: 400px;
+    line-height: 2;
+}
+
+.weather-list li {
+    border-bottom: 1px solid #ddd;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px;
+}
+
+/* Forecast */
+
+.forecast-section {
+    max-width: 950px;
+    margin: 35px auto;
+}
+
+.forecast-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.forecast-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.forecast-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 120px;
+    line-height: 1.8;
+}
+
+.forecast-icon {
+    font-size: 30px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+}
+
+footer a {
+    color: darkblue;
+}
+
+/* Dark mode */
+
+body.dark-mode {
+    background-color: #26364a;
+    color: white;
+}
+
+.dark-mode .weather-card,
+.dark-mode #welcome-section,
+.dark-mode .forecast-card {
+    background-color: #40536b;
+    color: white;
+}
+
+.dark-mode #weather-time {
+    color: #ddd;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .weather-card {
+        width: 95%;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    #city-input {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    #search-form button {
+        padding: 10px 15px;
+    }
+
+    .weather-card {
+        padding: 18px;
+    }
+
+    #temperature {
+        font-size: 38px;
+    }
+
+    .forecast-card {
+        min-width: 105px;
+    }
+
+}
