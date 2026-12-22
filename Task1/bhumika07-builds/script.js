@@ -1,4 +1,4 @@
-const API_KEY = "48aaa74822f40ca60d446d197b3936bf";
+
 
 const searchBtn = document.getElementById("searchBtn");
 
