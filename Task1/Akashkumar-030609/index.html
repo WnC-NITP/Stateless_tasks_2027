@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Clouds -->
+    <div class="clouds">
+        <div class="cloud cloud1">☁</div>
+        <div class="cloud cloud2">☁</div>
+        <div class="cloud cloud3">☁</div>
+    </div>
+
+    <!-- Heading -->
+    <header>
+        <h1>🌤 Weather App</h1>
+        <p>Check the weather of any city!</p>
+    </header>
+
+    <!-- Search section -->
+    <section class="search-section">
+
+        <form id="search-form">
+
+            <input
+                type="text"
+                id="city-input"
+                placeholder="Enter city name..."
+                required
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <button id="location-btn">📍 My Location</button>
+
+        <p id="error-message"></p>
+        <p id="loading-message"></p>
+
+    </section>
+
+    <main>
+
+        <!-- Welcome section -->
+        <section id="welcome-section">
+
+            <h2>Welcome to Weather App!</h2>
+
+            <p>Search any city to see its weather information.</p>
+
+            <h3>Weather details you can check:</h3>
+
+            <ul>
+                <li>Temperature</li>
+                <li>Weather Condition</li>
+                <li>Humidity</li>
+                <li>Wind Speed</li>
+                <li>Feels Like Temperature</li>
+                <li>Minimum and Maximum Temperature</li>
+                <li>Sunrise and Sunset</li>
+                <li>Air Quality Index (AQI)</li>
+                <li>5-Day Weather Forecast</li>
+                <li>Hourly Weather Forecast</li>
+            </ul>
+
+        </section>
+
+        <!-- Weather information -->
+        <section id="weather-section" class="hidden">
+
+            <div class="weather-card">
+
+                <h2 id="location">City, Country</h2>
+
+                <p id="weather-time"></p>
+
+                <div id="weather-icon">☀️</div>
+
+                <h1 id="temperature">--°C</h1>
+
+                <h3 id="condition">Weather Condition</h3>
+
+                <h3>Weather Details</h3>
+
+                <ul class="weather-list">
+
+                    <li>Humidity: <span id="humidity">--</span></li>
+
+                    <li>Wind Speed: <span id="wind-speed">--</span></li>
+
+                    <li>Feels Like: <span id="feels-like">--</span></li>
+
+                    <li>Minimum Temperature: <span id="min-temp">--</span></li>
+
+                    <li>Maximum Temperature: <span id="max-temp">--</span></li>
+
+                    <li>Sunrise: <span id="sunrise">--</span></li>
+
+                    <li>Sunset: <span id="sunset">--</span></li>
+
+                    <li>Air Quality Index: <span id="aqi">--</span></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="buttons">
+
+                <button id="temp-unit-btn">Switch to °F</button>
+
+                <button id="wind-unit-btn">Switch to mph</button>
+
+                <button id="dark-mode-btn">Dark Mode</button>
+
+            </div>
+
+            <!-- Five-day forecast -->
+            <section class="forecast-section">
+
+                <h2>5-Day Weather Forecast</h2>
+
+                <div id="daily-forecast" class="forecast-container"></div>
+
+            </section>
+
+            <!-- Hourly forecast -->
+            <section class="forecast-section">
+
+                <h2>Hourly Weather Forecast</h2>
+
+                <div id="hourly-forecast" class="forecast-container"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            Weather data provided by
+            <a href="https://open-meteo.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Open-Meteo
+            </a>
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
