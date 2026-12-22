@@ -150,3 +150,25 @@ html,body{
     display: flex;
     justify-content: center;
 }
+#data{
+    height: auto;         
+    margin: 40px auto;
+    padding-bottom: 20px;
+}
+#forecast{
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    overflow-x: auto;      
+}
+.day{
+    flex: 1;
+    min-width: 90px;
+    text-align: center;
+    padding: 10px 5px;
+    background: white;
+    border-radius: 12px;
+}
+.day i{
+    font-size: 30px;
+}
