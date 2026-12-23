@@ -1,0 +1,419 @@
+/* Skycast — plain CSS */
+:root {
+  --background: #14152b;
+  --foreground: #f7f3ea;
+  --card: rgba(41, 42, 80, 0.7);
+  --muted: #b4b6d6;
+  --primary: #f5bd4f;
+  --primary-text: #1a1b33;
+  --secondary: #3a3b66;
+  --danger: #ff8f84;
+  --border: rgba(255, 255, 255, 0.14);
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background:
+    radial-gradient(120% 70% at 85% 0%, rgba(190, 90, 50, 0.5), transparent 60%),
+    radial-gradient(90% 60% at 0% 10%, rgba(110, 60, 160, 0.55), transparent 65%),
+    linear-gradient(180deg, #1c1d3d, #0f1022);
+  background-attachment: fixed;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.page {
+  width: 100%;
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+h1 {
+  margin: 12px 0 0;
+  font-size: 36px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+h3 {
+  margin: 0;
+  font-weight: 400;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Search */
+.search {
+  display: flex;
+  gap: 8px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 20px;
+  font: inherit;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.search input:focus {
+  border-color: var(--primary);
+}
+
+.search input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.search button {
+  height: 52px;
+  padding: 0 24px;
+  font-weight: 600;
+  color: var(--primary-text);
+  background: var(--primary);
+  border: 0;
+  border-radius: 999px;
+}
+
+.search button:hover {
+  filter: brightness(1.08);
+}
+
+.input-error {
+  margin: 8px 0 0 16px;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+/* Panels */
+.result {
+  margin-top: 32px;
+}
+
+.panel {
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px -25px rgba(5, 5, 20, 0.8);
+  backdrop-filter: blur(16px);
+}
+
+.panel p {
+  margin: 0;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 80px 24px;
+}
+
+.center-column {
+  text-align: center;
+}
+
+.center-column .muted {
+  max-width: 380px;
+  margin: 8px auto 0;
+}
+
+.error-icon {
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 12px !important;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.chip {
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--foreground);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.chip:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.secondary {
+  margin-top: 24px;
+  padding: 10px 20px;
+  color: var(--foreground);
+  background: var(--secondary);
+  border: 0;
+  border-radius: 999px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Current weather */
+.current-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.place-wrap {
+  min-width: 0;
+}
+
+.place-wrap h2,
+.place-wrap p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.big-icon {
+  flex-shrink: 0;
+  font-size: 56px;
+  line-height: 1;
+}
+
+.temperature {
+  margin-top: 24px !important;
+  font-size: 96px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.unit {
+  font-size: 36px;
+  letter-spacing: 0;
+  vertical-align: top;
+  color: var(--muted);
+}
+
+.condition {
+  margin-top: 12px !important;
+  font-size: 20px;
+}
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.stat {
+  min-width: 0;
+  padding: 16px;
+}
+
+.stat dt {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Forecast */
+.forecast {
+  padding: 16px;
+}
+
+.forecast h3 {
+  padding: 0 8px;
+}
+
+.forecast ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.forecast li {
+  display: grid;
+  grid-template-columns: 56px 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  border-top: 1px solid var(--border);
+}
+
+.forecast li:first-child {
+  border-top: 0;
+}
+
+.day-name {
+  font-weight: 500;
+}
+
+.day-condition {
+  font-size: 14px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day-temps {
+  font-variant-numeric: tabular-nums;
+}
+
+.footer {
+  margin-top: 40px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.footer a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.footer a:hover {
+  color: var(--foreground);
+}
+
+/* Larger screens */
+@media (min-width: 640px) {
+  .page {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .header {
+    margin-bottom: 48px;
+  }
+
+  h1 {
+    font-size: 48px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  .panel {
+    padding: 32px;
+  }
+
+  .center {
+    padding: 80px 32px;
+  }
+
+  .big-icon {
+    font-size: 80px;
+  }
+
+  .temperature {
+    font-size: 128px;
+  }
+
+  .unit {
+    font-size: 48px;
+  }
+
+  .stat {
+    padding: 20px;
+  }
+
+  .stat dt {
+    font-size: 14px;
+  }
+
+  .stat dd {
+    font-size: 24px;
+  }
+
+  .forecast {
+    padding: 24px;
+  }
+}

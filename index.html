@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skycast — Live weather for any city</title>
+    <meta name="description" content="Search any city to see its current temperature, conditions, humidity, wind speed and a 5-day outlook." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <p class="brand">Skycast</p>
+        <h1>What's the sky doing right now?</h1>
+      </header>
+
+      <form id="search-form" class="search" novalidate>
+        <label for="city" class="sr-only">City name</label>
+        <input id="city" type="text" placeholder="Search a city, e.g. Jaipur" autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
+      <p id="input-error" class="input-error" role="alert" hidden>Type a city name to search.</p>
+
+      <section id="result" class="result" aria-live="polite">
+        <!-- Start screen: quick suggestions -->
+        <div id="suggestions" class="panel">
+          <p class="muted">Search any city above, or start with one of these:</p>
+          <div class="chips">
+            <button type="button" class="chip" data-city="Mumbai">Mumbai</button>
+            <button type="button" class="chip" data-city="Delhi">Delhi</button>
+            <button type="button" class="chip" data-city="London">London</button>
+            <button type="button" class="chip" data-city="Tokyo">Tokyo</button>
+            <button type="button" class="chip" data-city="New York">New York</button>
+          </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="panel center muted" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="loading-text">Looking up…</span>
+        </div>
+
+        <!-- Error -->
+        <div id="error" class="panel center-column" role="alert" hidden>
+          <p class="error-icon" id="error-icon" aria-hidden="true">⚠️</p>
+          <h2 id="error-title">Couldn't load the weather</h2>
+          <p id="error-message" class="muted"></p>
+          <button type="button" id="retry" class="secondary" hidden>Try again</button>
+        </div>
+
+        <!-- Weather -->
+        <div id="weather" hidden>
+          <div class="panel current">
+            <div class="current-top">
+              <div class="place-wrap">
+                <h2 id="place"></h2>
+                <p id="region" class="muted small"></p>
+              </div>
+              <span id="icon" class="big-icon" aria-hidden="true"></span>
+            </div>
+            <p class="temperature"><span id="temperature"></span><span class="unit">°C</span></p>
+            <p id="condition" class="condition"></p>
+          </div>
+
+          <dl class="stats">
+            <div class="panel stat">
+              <span aria-hidden="true">💧</span>
+              <dt>Humidity</dt>
+              <dd id="humidity"></dd>
+            </div>
+            <div class="panel stat">
+              <span aria-hidden="true">💨</span>
+              <dt>Wind</dt>
+              <dd id="wind"></dd>
+            </div>
+            <div class="panel stat">
+              <span aria-hidden="true">🌡️</span>
+              <dt>Feels like</dt>
+              <dd id="feels-like"></dd>
+            </div>
+          </dl>
+
+          <div class="panel forecast">
+            <h3 class="muted small">Next days</h3>
+            <ul id="days"></ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Live data from <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
