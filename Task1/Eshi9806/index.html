@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+</head>
+<body>
+    <h1>Weather App</h1>
+    
+    <form id="weather-form">
+        <input type="text" id="city-input" name="city" placeholder="Enter city name" autocomplete="on" required>
+        <button type="submit">Submit</button>
+
+    </form>
+    <div id="error-message" class="hidden">
+        <p> Invalid City Name</p>
+    </div>
+    <div id="weather-info" class="hidden">
+        <h2>Weather Information</h2>
+        <p id="city-name"></p>
+        <p id="temperature"></p>
+        <p id="description"></p>
+        <p id="humidity"></p>
+        <p id="wind-speed"></p>
+    </div>
+    <script src="script.js"></script>
+    
+</body>
+</html>
