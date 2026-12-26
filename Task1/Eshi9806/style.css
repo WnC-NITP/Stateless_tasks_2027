@@ -87,6 +87,12 @@ h1 {
     margin-bottom: 10px;
 }
 
+#country {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
 #temperature {
     font-size: 22px;
     font-weight: 600;

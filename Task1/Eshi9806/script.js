@@ -3,6 +3,7 @@ const weatherForm=document.getElementById("weather-form");
 const errorMessage=document.getElementById("error-message");
 const weatherInfo=document.getElementById("weather-info");
 const cityName=document.getElementById("city-name");
+const country=document.getElementById("country");
 const temperature=document.getElementById("temperature");
 const description=document.getElementById("description");
 const humidity=document.getElementById("humidity");
@@ -43,7 +44,7 @@ async function getWeather(city) {
             throw new Error("City not found. Please check the spelling.");
         }
 
-        const { latitude, longitude, name } = geoData.results[0];
+        const { latitude, longitude, name, country } = geoData.results[0];
 
         // Step 2: Fetch the weather using latitude & longitude
         const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m`;
@@ -54,7 +55,7 @@ async function getWeather(city) {
         }
 
         const weatherData = await weatherResponse.json();
-        displayWeather(name, weatherData.current);
+        displayWeather(name, country, weatherData.current);
 
     } catch (error) {
         errorMessage.textContent = error.message;
@@ -74,8 +75,9 @@ function getWeatherDescription(code) {
     return "Unknown";
 }
 
-function displayWeather(name, current) {
+function displayWeather(name, countryText, current) {
     cityName.textContent = name;
+    country.textContent = countryText ? `Country: ${countryText}` : "Country: Unknown";
     temperature.textContent = `Temperature: ${current.temperature_2m} °C`;
     description.textContent = `Condition: ${getWeatherDescription(current.weather_code)}`;
     humidity.textContent = `Humidity: ${current.relative_humidity_2m}%`;
@@ -83,6 +85,7 @@ function displayWeather(name, current) {
 
     errorMessage.classList.add("hidden");
     weatherInfo.classList.remove("hidden");
+
     cityInput.blur();
 }
 
