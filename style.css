@@ -1,0 +1,37 @@
+
+/* General page styling */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eaf3ff;
+    text-align: center;
+    padding: 30px;
+}
+
+/* Main heading */
+
+h1 {
+    color: #173b65;
+    font-size: 32px;
+}
+
+/* City search box */
+
+input {
+    padding: 12px;
+    width: 65%;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* Search button */
+
+button {
+    padding: 12px 18px;
+    background-color: #2878d0;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
